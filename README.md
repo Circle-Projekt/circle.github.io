@@ -1,6 +1,6 @@
 # Circle – Die smarte Tauschhütte
 
-> Studienprojekt · Progressive Web App · KI-gestützte Objekterkennung
+> Studienprojekt · Progressive Web App
 
 Dieses Repository enthält die **Projektwebsite** von Circle, erreichbar unter:
 
@@ -13,8 +13,8 @@ Dieses Repository enthält die **Projektwebsite** von Circle, erreichbar unter:
 Tauschhütten sind eine großartige Idee aber niemand weiß, was gerade drin ist.
 Circle löst das Problem:
 
-1. **Fotografieren** – Objekt mit der Handykamera direkt in der PWA aufnehmen
-2. **Klassifizieren** – eine KI erkennt das Objekt und ordnet es automatisch einer Kategorie zu
+1. **Erfassen** – Objekt direkt in der PWA mit Foto und Namen erfassen
+2. **Kategorisieren** – das Objekt einer Kategorie zuordnen
 3. **Reinlegen** – das Objekt landet in der Hütte und gleichzeitig im Online-Inventar
 4. **Finden & tauschen** – andere stöbern online und sehen, was bereitsteht, bevor sie hingehen
 

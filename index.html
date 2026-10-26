@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Circle – Die smarte Tauschhütte</title>
-<meta name="description" content="Circle macht Tauschhütten digital: Objekte mit der Handykamera aufnehmen, KI-gestützt klassifizieren und im Online-Inventar finden.">
+<meta name="description" content="Circle macht Tauschhütten digital: Objekte in der App erfassen, kategorisieren und im Online-Inventar finden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -111,6 +111,12 @@
     border: 1px solid var(--line); margin-left: 10px;
   }
   .btn.ghost:hover { background: var(--surface); }
+  .btn.disabled, .btn.disabled:hover {
+    background: var(--line); color: var(--muted); cursor: not-allowed; pointer-events: none;
+  }
+  .nav-links a.disabled, .nav-links a.disabled:hover {
+    color: var(--muted); opacity: 0.6; cursor: not-allowed; pointer-events: none;
+  }
 
   /* ---------- Ablauf (So funktioniert's) ---------- */
   .steps {
@@ -306,7 +312,7 @@
       <a href="#team">Team</a>
       <a href="galerie.html">Galerie</a>
       <a href="prototyp.html">Prototyp</a>
-      <a href="https://linkbreak.ing/jh6tcr1nm" target="_blank" rel="noopener">Live-Version</a>
+      <a class="disabled" aria-disabled="true" tabindex="-1" title="Zurzeit pausiert für die Evaluation">Live-Version</a>
     </div>
   </div>
 </nav>
@@ -328,16 +334,18 @@
   <span class="eyebrow">Hochschul-Projekt · Progressive Web App</span>
   <h1>Die Tauschhütte wird smart<span class="dot">.</span></h1>
   <p class="lead">
-    Circle bringt Tauschhütten ins Netz: Einfach das Objekt mit der Handykamera
-    aufnehmen. Unsere KI erkennt, was es ist, ordnet es automatisch der richtigen
-    Kategorie zu und trägt es ins Online-Inventar der Hütte ein. So weiß jeder,
+    Circle bringt Tauschhütten ins Netz: Einfach das Objekt in der App
+    erfassen, einer Kategorie zuordnen und ins Online-Inventar der Hütte eintragen. So weiß jeder,
     was gerade zum Tauschen bereitsteht, bevor er hingeht.
     Der Erste Release ist jetzt online, probiere es aus!
   </p>
-  <a class="btn" href="https://linkbreak.ing/jh6tcr1nm" target="_blank" rel="noopener">Live-Version ansehen</a>
+  <a class="btn disabled" aria-disabled="true" tabindex="-1" title="Zurzeit pausiert für die Evaluation">Live-Version ansehen</a>
   <a class="btn ghost" href="#team">Kontakt</a>
   <a class="btn ghost" href="https://github.com/Circle-Projekt" target="_blank" rel="noopener">Auf GitHub ansehen</a>
   <a class="btn ghost" href="#roadmap">Zur Roadmap</a>
+  <p class="lead" style="margin-top:1rem;font-size:.95rem;">
+    Hinweis: Die Live-Version ist zurzeit für die Evaluation des ersten Releases pausiert.
+  </p>
 </header>
 <section id="partner">
   <div class="wrap">
@@ -367,9 +375,8 @@
       während das gesuchte Buch in der Hütte zwei Straßen weiter liegt.
     </p>
     <p>
-      Genau hier setzt Circle an. Wer ein Objekt in die Tauschhütte legt, fotografiert
-      es vorher kurz mit dem Smartphone. Eine KI-gestützte Objekterkennung
-      klassifiziert das Bild, ordnet das Objekt automatisch einer Kategorie zu
+      Genau hier setzt Circle an. Wer ein Objekt in die Tauschhütte legt, erfasst
+      es vorher kurz mit dem Smartphone, ordnet es einer Kategorie zu
       (z.&nbsp;B. Bücher, Spielzeug, Haushalt) und nimmt es ins digitale Inventar auf.
       Wird etwas herausgenommen, wird es wieder aus der Liste entfernt.
     </p>
@@ -382,13 +389,13 @@
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
-        <h3>Fotografieren</h3>
-        <p>Objekt mit der Handykamera direkt in der PWA aufnehmen.</p>
+        <h3>Erfassen</h3>
+        <p>Objekt direkt in der PWA mit Foto und Namen erfassen.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h3>Klassifizieren</h3>
-        <p>Die KI erkennt das Objekt und schlägt die passende Kategorie vor.</p>
+        <h3>Kategorisieren</h3>
+        <p>Die passende Kategorie wählst du selbst aus.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
@@ -411,13 +418,13 @@
     <div class="features">
       <div class="feature">
         <div class="icon" aria-hidden="true">◉</div>
-        <h3>KI-Objekterkennung</h3>
-        <p>Ein Foto genügt: Das Objekt wird automatisch erkannt und klassifiziert, kein mühsames Eintippen nötig.</p>
+        <h3>Einfaches Erfassen</h3>
+        <p>Foto machen, Kategorie wählen, fertig: Ein Objekt ist in wenigen Sekunden im Inventar.</p>
       </div>
       <div class="feature">
         <div class="icon" aria-hidden="true">◐</div>
-        <h3>Automatische Kategorien</h3>
-        <p>Bücher, Kleidung, Spielzeug, Haushalt: Jedes Objekt landet automatisch in der richtigen Kategorie.</p>
+        <h3>Klare Kategorien</h3>
+        <p>Bücher, Kleidung, Spielzeug, Haushalt: Jedes Objekt landet in der passenden Kategorie.</p>
       </div>
       <div class="feature">
         <div class="icon" aria-hidden="true">○</div>
@@ -447,7 +454,7 @@
             <h3>Minimal Viable Prototype</h3>
             <p>Der erste Wurf: ein Proof of Concept, der zeigt, dass die Idee technisch funktioniert.</p>
             <ul class="milestone-list">
-              <li>Proof of Concept für den Kern-Workflow (Foto → Erkennung → Inventar)</li>
+              <li>Proof of Concept für den Kern-Workflow (Foto → Kategorie → Inventar)</li>
               <li>Machbarkeitstest der Abläufe an realistischen Beispielobjekten</li>
               <li>Erste klickbare Screens für Check-in, Katalog und Kartenansicht</li>
             </ul>
@@ -483,12 +490,13 @@
       <div class="milestone">
         <span class="when">Meilenstein 3 · geplant</span>
         <h3>Release 2 – Mehr als nur Inventar</h3>
-        <p>Circle wird schlauer und lernt aus dem Feedback der Community.</p>
+        <p>Circle wird an weiteren Orten erprobt und bekommt neue Funktionen.</p>
         <ul class="milestone-list">
-          <li>KI-unterstützte Objekterkennung mit automatischer Kategorisierung</li>
-          <li>Einarbeitung von Nutzer-Feedback aus Release 1</li>
-          <li>KI-gestützte Vorschläge für Upcycling, aus alt mach neu</li>
-          <li>Hervorhebung außergewöhnlicher Gegenstände, damit Schätze nicht übersehen werden</li>
+          <li>Neu Standorte für Circle!</li>
+          <li>KI-gestützte Upcycling-Rezepte: Was lässt sich aus abgegebenen Objekten machen?</li>
+          <li>Circle bekannter machen: Werbeaktionen unter anderem mit Flyern und Postern</li>
+          <li>Feedback aus Release 1 einarbeiten</li>
+          <li>Dashboard für Administrator:innen und Standortverantwortliche</li>
         </ul>
       </div>
 
