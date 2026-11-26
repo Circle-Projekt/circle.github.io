@@ -8,6 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <style>
   :root {
     --bg: #fdfdfc;
@@ -161,6 +165,30 @@
     font-size: 17px; margin-bottom: 16px;
   }
 
+  /* ---------- Standorte (Karte) ---------- */
+  #map {
+    height: 420px; margin-top: 36px;
+    border-radius: var(--radius); border: 1px solid var(--line);
+    background: var(--surface);
+    z-index: 0; /* unter der sticky Navigation bleiben */
+  }
+  #map .leaflet-popup-content { font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 14.5px; }
+  #map .leaflet-popup-content strong { font-family: 'Sora', sans-serif; display: block; margin-bottom: 2px; }
+  #map .leaflet-popup-content a.popup-btn {
+    display: inline-block; margin-top: 10px; padding: 7px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 500;
+    white-space: nowrap;
+  }
+  #map .leaflet-popup-content a.popup-btn:hover { background: #0a6356; text-decoration: none; }
+  .map-pin svg {
+    display: block; width: 30px; height: 40px;
+    filter: drop-shadow(0 2px 3px rgba(24,28,27,0.35));
+    transition: transform 0.15s ease;
+    transform-origin: 50% 100%;
+  }
+  .map-pin:hover svg { transform: scale(1.12); }
+  @media (max-width: 560px) { #map { height: 320px; } }
+
   /* ---------- Roadmap ---------- */
   .timeline { margin-top: 40px; position: relative; padding-left: 30px; }
   .timeline::before {
@@ -306,13 +334,14 @@
       <span class="nav-toggle-bar"></span>
     </button>
     <div class="nav-links" id="navLinks">
+      <a href="#standorte">Standorte</a>
       <a href="#ueber">Über</a>
       <a href="#features">Features</a>
       <a href="#roadmap">Roadmap</a>
       <a href="#team">Team</a>
       <a href="galerie.html">Galerie</a>
       <a href="prototyp.html">Prototyp</a>
-      <a class="disabled" aria-disabled="true" tabindex="-1" title="Zurzeit pausiert für die Evaluation">Live-Version</a>
+      <a href="https://circle-flensburg.de" target="_blank" rel="noopener">Live-Version</a>
     </div>
   </div>
 </nav>
@@ -339,13 +368,10 @@
     was gerade zum Tauschen bereitsteht, bevor er hingeht.
     Der Erste Release ist jetzt online, probiere es aus!
   </p>
-  <a class="btn disabled" aria-disabled="true" tabindex="-1" title="Zurzeit pausiert für die Evaluation">Live-Version ansehen</a>
+  <a class="btn" href="https://circle-flensburg.de" target="_blank" rel="noopener">Live-Version ansehen</a>
   <a class="btn ghost" href="#team">Kontakt</a>
   <a class="btn ghost" href="https://github.com/Circle-Projekt" target="_blank" rel="noopener">Auf GitHub ansehen</a>
   <a class="btn ghost" href="#roadmap">Zur Roadmap</a>
-  <p class="lead" style="margin-top:1rem;font-size:.95rem;">
-    Hinweis: Die Live-Version ist zurzeit für die Evaluation des ersten Releases pausiert.
-  </p>
 </header>
 <section id="partner">
   <div class="wrap">
@@ -364,6 +390,63 @@
     </div>
   </div>
 </section>
+<section id="standorte">
+  <div class="wrap">
+    <div class="section-label">Standorte</div>
+    <h2>Hier findest du Circle</h2>
+    <p>Diese Tauschhütten sind bereits mit Circle verbunden. Weitere Standorte folgen mit Release 2.</p>
+    <div id="map" role="region" aria-label="Karte der Circle-Standorte"></div>
+  </div>
+</section>
+
+<script>
+  // Standorte: einfach weitere Einträge hinzufügen.
+  // Koordinaten z. B. per Rechtsklick in openstreetmap.org → „Adresse anzeigen“ ermitteln.
+  const standorte = [
+    { name: "Ideenreich", beschreibung: "Flensburg", lat: 54.77548807340183, lng: 9.450631868684082 },
+    { name: "Campelle", beschreibung: "Flensburg", lat: 54.77604500736862, lng: 9.452273380664252 },
+    { name: "TBZ Schleswiger Straße", beschreibung: "Schleswiger Straße, Flensburg", lat: 54.76832675615896, lng: 9.43647057127896 },
+  ];
+
+  window.addEventListener("DOMContentLoaded", () => {
+    if (!window.L) return; // Leaflet nicht geladen → Karte auslassen
+
+    const map = L.map("map", { scrollWheelZoom: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
+    }).addTo(map);
+
+    // Tropfenförmiger Pin in Akzentfarbe mit weißem Ring (wie das Circle-Logo); Spitze = Standort
+    const pinSvg = `
+      <svg viewBox="0 0 30 40" aria-hidden="true">
+        <path d="M15 1C7.3 1 1 7.2 1 14.9 1 25.3 15 39 15 39s14-13.7 14-24.1C29 7.2 22.7 1 15 1z"
+              fill="#0e7c6b" stroke="#0a6356" stroke-width="1.5"/>
+        <circle cx="15" cy="15" r="5.5" fill="none" stroke="#fff" stroke-width="3"/>
+      </svg>`;
+    const pin = L.divIcon({ className: "map-pin", html: pinSvg, iconSize: [30, 40], iconAnchor: [15, 39], popupAnchor: [0, -36] });
+
+    const markers = standorte.map((s) =>
+      L.marker([s.lat, s.lng], { icon: pin, title: s.name })
+        .bindPopup(`
+          <strong>${s.name}</strong>${s.beschreibung}<br>
+          <a class="popup-btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}">In Google Maps öffnen ↗</a>`)
+        .addTo(map)
+    );
+
+    if (markers.length === 1) {
+      map.setView(markers[0].getLatLng(), 15);
+    } else {
+      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40] });
+    }
+
+    // Mausrad-Zoom erst nach Klick in die Karte, damit Scrollen der Seite nicht hängen bleibt
+    map.on("click", () => map.scrollWheelZoom.enable());
+    map.on("mouseout", () => map.scrollWheelZoom.disable());
+  });
+</script>
+
 <section id="ueber">
   <div class="wrap">
     <div class="section-label">Über das Projekt</div>
